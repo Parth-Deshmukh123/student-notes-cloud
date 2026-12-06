@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Student Notes Manager</title>
+  <link rel="stylesheet" href="frontend/style.css" />
+</head>
+<body>
+  <header>
+    <h1>☁️ Cloud Student Notes Manager</h1>
+    <p>Share study notes and resource links instantly</p>
+  </header>
+
+  <main class="container">
+    <section class="card" id="auth-section">
+      <h2>1. Student Login / Sign Up</h2>
+      <div id="logged-out-view">
+        <input type="email" id="email" placeholder="Enter student email" />
+        <input type="password" id="password" placeholder="Enter password (min 6 chars)" />
+        <div class="btn-group">
+          <button id="login-btn">Login</button>
+          <button id="signup-btn" class="secondary">Sign Up</button>
+        </div>
+      </div>
+      <div id="logged-in-view" style="display: none;">
+        <p>Welcome, <strong id="user-email"></strong>!</p>
+        <button id="logout-btn" class="danger">Logout</button>
+      </div>
+      <p id="auth-status" class="status"></p>
+    </section>
+
+    <section class="card" id="upload-section">
+      <h2>2. Publish Study Note / Resource</h2>
+      <input type="text" id="note-title" placeholder="Note Title (e.g., Cloud Computing Unit 1 Summary)" />
+      <textarea id="note-content" placeholder="Paste your study notes text, key points, or a Google Drive/GitHub link here..." rows="4"></textarea>
+      <button id="publish-btn">Publish to Cloud DB</button>
+      <p id="publish-status" class="status"></p>
+    </section>
+
+    <section class="card" id="notes-section">
+      <h2>3. Shared Cloud Notes (Live Firestore DB)</h2>
+      <ul id="notes-list">
+        <li>Loading notes from cloud database...</li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="module" src="auth-db/auth-db.js"></script>
+</body>
+</html>
